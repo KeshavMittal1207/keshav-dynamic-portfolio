@@ -3,45 +3,45 @@ import { getSkills } from '../../../api/services';
 import { FiCode, FiCpu, FiCpu as FiBot, FiDatabase, FiShield, FiTool } from 'react-icons/fi';
 
 const categoryConfig = {
-  LANGUAGES: { 
-    label: 'Languages', 
-    icon: <FiCode size={16} />, 
-    bg: 'var(--pill-bg-indigo)', 
+  LANGUAGES: {
+    label: 'Languages',
+    icon: <FiCode size={16} />,
+    bg: 'var(--pill-bg-indigo)',
     pillClass: '',
     borderColor: 'var(--pill-tx-indigo)'
   },
-  BACKEND: { 
-    label: 'Backend & Microservices', 
-    icon: <FiCpu size={16} />, 
-    bg: 'var(--pill-bg-orange)', 
+  BACKEND: {
+    label: 'Backend & Microservices',
+    icon: <FiCpu size={16} />,
+    bg: 'var(--pill-bg-orange)',
     pillClass: 'o',
     borderColor: 'var(--pill-tx-orange)'
   },
-  AI: { 
-    label: 'AI & Agentic Systems', 
-    icon: <FiBot size={16} />, 
-    bg: 'var(--pill-bg-cyan)', 
+  AI: {
+    label: 'AI & Agentic Systems',
+    icon: <FiBot size={16} />,
+    bg: 'var(--pill-bg-cyan)',
     pillClass: 'g',
     borderColor: 'var(--pill-tx-cyan)'
   },
-  DATA: { 
-    label: 'Data & Messaging', 
-    icon: <FiDatabase size={16} />, 
-    bg: 'var(--pill-bg-blue)', 
+  DATA: {
+    label: 'Data & Messaging',
+    icon: <FiDatabase size={16} />,
+    bg: 'var(--pill-bg-blue)',
     pillClass: 'b',
     borderColor: 'var(--pill-tx-blue)'
   },
-  ARCHITECTURE: { 
-    label: 'Architecture & Security', 
-    icon: <FiShield size={16} />, 
-    bg: 'var(--pill-bg-pink)', 
+  ARCHITECTURE: {
+    label: 'Architecture & Security',
+    icon: <FiShield size={16} />,
+    bg: 'var(--pill-bg-pink)',
     pillClass: 'p',
     borderColor: 'var(--pill-tx-pink)'
   },
-  TOOLS: { 
-    label: 'Developer Tools & DevOps', 
-    icon: <FiTool size={16} />, 
-    bg: 'var(--pill-bg-slate)', 
+  TOOLS: {
+    label: 'Developer Tools & DevOps',
+    icon: <FiTool size={16} />,
+    bg: 'var(--pill-bg-slate)',
     pillClass: 's',
     borderColor: 'var(--pill-tx-slate)'
   }
@@ -49,11 +49,11 @@ const categoryConfig = {
 
 const fallbackData = {
   LANGUAGES: ['Java 21', 'Python 3.10+', 'SQL', 'HTML5', 'CSS3', 'JavaScript'],
-  BACKEND: ['Spring Boot 3', 'Spring Cloud (Eureka, Gateway, Config)', 'REST APIs', 'Spring Security', 'OpenFeign', 'FastAPI', 'JPA/Hibernate'],
-  AI: ['LangGraph v0.2+', 'LangChain', 'LLMs', 'Agentic AI Workflows', 'Checkpointer (Short Term Memory)' , 'Store (Long Term Memory) ' , 'Human-in-the-Loop (HITL)', 'Pydantic v2'],
-  DATA: ['Apache Kafka', 'Redis Caching', 'MySQL', 'H2 Database'],
+  BACKEND: ['Spring Boot 3', 'Spring Cloud (Eureka, Gateway, Config)', 'REST APIs', 'Spring Security', 'FastAPI', 'JPA/Hibernate'],
+  AI: ['LangGraph v0.2+', 'LangChain', 'LLMs', 'Agentic AI Workflows', 'Pydantic v2'],
+  DATA: ['Apache Kafka', 'Redis Caching', 'MySQL'],
   ARCHITECTURE: ['Microservices', 'Event-Driven Architecture', 'REST API Design', 'Role-Based Access Control (RBAC)', 'JWT Security'],
-  TOOLS: ['Docker', 'Docker Compose', 'Git', 'Maven', 'Postman']
+  TOOLS: ['Docker', 'Docker Compose', 'Git', 'Postman']
 };
 
 export default function SkillsSection({ skills: initialSkills }) {
@@ -106,13 +106,13 @@ export default function SkillsSection({ skills: initialSkills }) {
             : (fallbackData[catKey] || []);
 
           return (
-            <div 
-              key={catKey} 
+            <div
+              key={catKey}
               className="sk-card flex flex-col justify-start select-none"
               style={{ borderLeft: `3px solid ${config.borderColor}` }}
             >
               <div className="sk-head flex items-center gap-2.5 mb-3.5">
-                <div 
+                <div
                   className="sk-ico w-9 h-9 rounded-[11px] flex items-center justify-center text-[18px]"
                   style={{ background: config.bg, color: config.borderColor }}
                 >
@@ -125,8 +125,8 @@ export default function SkillsSection({ skills: initialSkills }) {
 
               <div className="sk-pills flex flex-wrap gap-1.5">
                 {skillList.map((skill) => (
-                  <span 
-                    key={skill} 
+                  <span
+                    key={skill}
                     className={`pill ${config.pillClass}`}
                   >
                     {skill}

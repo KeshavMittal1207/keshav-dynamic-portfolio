@@ -10,7 +10,7 @@ export default function AboutSection() {
         About Me
       </div>
       <h2 className="sec-title font-display text-[clamp(26px,3vw,40px)] font-bold tracking-[-1px] text-text-main mb-12">
-        From High-Concurrency Backend Systems to Agentic AI
+        From High-Concurrency Distributed Java Backend Systems to Agentic AI
       </h2>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">

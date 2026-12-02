@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { getProjects, resolveUrl, sortItemsByDate, parseDemoLinks } from '../../../api/services';
 import MarkdownContent from '../../../components/MarkdownContent';
-import { FiSearch, FiGithub, FiExternalLink, FiEye, FiInfo, FiX, FiCalendar, FiLayers } from 'react-icons/fi';
+import { FiSearch, FiGithub, FiExternalLink, FiEye, FiInfo, FiX, FiLayers } from 'react-icons/fi';
 
 export default function ProjectsSection({ projects: initialProjects, onPreview }) {
   const [projects, setProjects] = useState([]);
@@ -165,9 +165,6 @@ export default function ProjectsSection({ projects: initialProjects, onPreview }
                         >
                           {project.title}
                         </h3>
-                        <span className="pj-date text-[10px] font-bold text-brand-muted uppercase tracking-wider whitespace-nowrap bg-accent/8 border border-brand-border/50 px-2 py-0.5 rounded-md">
-                          {project.createdDate || 'DEC 2025'}
-                        </span>
                       </div>
 
                       <p className="pj-desc text-[13.5px] text-brand-gray leading-[1.65] mb-4 line-clamp-3">
@@ -309,16 +306,10 @@ export default function ProjectsSection({ projects: initialProjects, onPreview }
 
             {/* Title & Metadata */}
             <div className="space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="pr-10">
                 <h3 className="font-display text-xl sm:text-2xl font-bold text-text-main leading-snug">
                   {selectedProject.title}
                 </h3>
-                {selectedProject.createdDate && (
-                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-accent bg-accent/10 border border-brand-border/60 px-3 py-1 rounded-full uppercase tracking-wider">
-                    <FiCalendar size={12} />
-                    {selectedProject.createdDate}
-                  </span>
-                )}
               </div>
 
               {/* Tech Stack Badges */}

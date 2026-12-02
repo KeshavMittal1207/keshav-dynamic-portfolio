@@ -16,7 +16,7 @@ export default function Footer() {
               KM.
             </div>
             <p className="footer-desc text-[13.5px] text-brand-gray leading-[1.75] max-w-[280px] mb-5">
-              A passionate Full Stack Developer building clean and efficient digital solutions with Java, Spring Boot, and React.js.
+              A passionate Backend Focused Full Stack Developer building clean and efficient digital solutions with Java, Spring Boot, and React.js.
             </p>
             <div className="footer-socials flex gap-8">
               <a href="https://github.com/KeshavMittal1207" target="_blank" rel="noreferrer" className="fsoc font-bold">

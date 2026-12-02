@@ -83,12 +83,12 @@ export default function HeroSection({ profile: initialProfile, onPreview }) {
           {/* Main Title */}
           <h1 className="hero-h1 font-display text-[clamp(32px,5vw,50px)] font-bold leading-[1.1] tracking-[-2px] text-text-main">
             Hi, I'm <span className="grad bg-clip-text text-transparent bg-gradient-to-r from-accent to-cyan font-bold">Keshav Mittal</span><br />
-            Backend &amp; Agentic AI Engineer
+            Backend Focused Full-Stack Engineer &amp; Agentic AI Developer
           </h1>
           
           {/* Punchy Bio Description */}
           <p className="hero-bio text-[15px] sm:text-[16.5px] text-brand-gray leading-[1.8] max-w-xl">
-            Results-driven Backend &amp; Software Development Engineer specializing in high-concurrency Java microservices, event-driven architectures with Apache Kafka, and production Agentic AI workflows using LangGraph and LLMs. Experienced with Spring Boot 3, Spring Cloud, Redis caching, Python, FastAPI, Docker, and MySQL.
+            Results-driven Backend &amp; Software Development Engineer specializing in high-concurrency Java microservices, event-driven architectures with Apache Kafka, and production Agentic AI workflows using LangGraph and LLMs. Experienced with Java, Spring Boot 3, Spring Cloud, Redis caching, Python, FastAPI, Docker, and MySQL.
           </p>
           
           {/* Actions CTA buttons */}
