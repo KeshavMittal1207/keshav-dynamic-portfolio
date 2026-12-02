@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { getProjects, createProject, updateProject, deleteProject, uploadProjectImage, sortItemsByDate, parseDemoLinks } from '../../../api/services';
 import CustomAlert from '../../../components/CustomAlert';
 import FormInput from '../../../components/FormInput';
+import MarkdownContent from '../../../components/MarkdownContent';
 import { FaPlus, FaTrash, FaEdit, FaGithub, FaLink } from 'react-icons/fa';
 
 const EMPTY = {
@@ -20,6 +21,7 @@ export default function AdminProjects() {
   const [page, setPage] = useState(0);
   const [totalPages, setTotalPages] = useState(0);
   const [imageUploading, setImageUploading] = useState(false);
+  const [previewDescription, setPreviewDescription] = useState(false);
   const [alert, setAlert] = useState(null);
 
   const load = useCallback(() => {
@@ -72,6 +74,7 @@ export default function AdminProjects() {
     setForm(EMPTY);
     setEditId(null);
     setShowForm(false);
+    setPreviewDescription(false);
   };
 
   const handleEdit = (project) => {
@@ -153,16 +156,54 @@ export default function AdminProjects() {
               />
             </div>
 
-            <div className="md:col-span-2">
-              <FormInput
-                label="Detailed Description (Shown in Public Project Overview Modal)"
-                id="detailedDescription"
-                textarea
-                rows={5}
-                value={form.detailedDescription}
-                onChange={(e) => setForm({ ...form, detailedDescription: e.target.value })}
-                placeholder="Detailed breakdown of the problem, architecture, key features, and highlights..."
-              />
+            <div className="md:col-span-2 space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <label htmlFor="detailedDescription" className="block text-sm font-semibold text-text-main/80 select-none">
+                  Detailed Description (Shown in Public Project Overview Modal)
+                </label>
+                <div className="inline-flex rounded-xl border border-brand-border bg-brand-bg/60 p-0.5 text-xs font-semibold">
+                  <button
+                    type="button"
+                    onClick={() => setPreviewDescription(false)}
+                    className={`px-3 py-1 rounded-lg transition-all ${
+                      !previewDescription ? 'bg-accent text-white shadow-sm' : 'text-brand-muted hover:text-text-main'
+                    }`}
+                  >
+                    Write
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setPreviewDescription(true)}
+                    className={`px-3 py-1 rounded-lg transition-all ${
+                      previewDescription ? 'bg-accent text-white shadow-sm' : 'text-brand-muted hover:text-text-main'
+                    }`}
+                  >
+                    Preview
+                  </button>
+                </div>
+              </div>
+
+              {previewDescription ? (
+                <div className="w-full min-h-[200px] max-h-[380px] overflow-y-auto px-4 py-3.5 rounded-xl border border-brand-border bg-brand-bg/50">
+                  <MarkdownContent
+                    content={form.detailedDescription}
+                    fallback="Nothing to preview yet."
+                  />
+                </div>
+              ) : (
+                <FormInput
+                  id="detailedDescription"
+                  textarea
+                  rows={8}
+                  value={form.detailedDescription}
+                  onChange={(e) => setForm({ ...form, detailedDescription: e.target.value })}
+                  placeholder="Detailed breakdown of the problem, architecture, key features, and highlights..."
+                />
+              )}
+
+              <p className="text-[12px] text-brand-muted">
+                Supports Markdown: <code className="text-accent font-semibold">**bold**</code>, <code className="text-accent font-semibold">* bullet</code>, <code className="text-accent font-semibold">1. numbered</code>, <code className="text-accent font-semibold">`code`</code>, and blank lines between sections.
+              </p>
             </div>
 
             <FormInput

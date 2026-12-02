@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { getProjects, resolveUrl, sortItemsByDate, parseDemoLinks } from '../../../api/services';
+import MarkdownContent from '../../../components/MarkdownContent';
 import { FiSearch, FiGithub, FiExternalLink, FiEye, FiInfo, FiX, FiCalendar, FiLayers } from 'react-icons/fi';
 
 export default function ProjectsSection({ projects: initialProjects, onPreview }) {
@@ -343,14 +344,15 @@ export default function ProjectsSection({ projects: initialProjects, onPreview }
             )}
 
             {/* Detailed Description */}
-            <div className="space-y-2">
+            <div className="space-y-2.5">
               <h4 className="text-xs font-bold uppercase tracking-wider text-accent flex items-center gap-1.5">
                 <FiLayers size={13} />
                 Detailed Overview
               </h4>
-              <div className="text-[14px] sm:text-[14.5px] text-brand-gray leading-[1.8] space-y-3 whitespace-pre-line font-normal">
-                {selectedProject.detailedDescription || selectedProject.shortDescription || "No detailed description provided."}
-              </div>
+              <MarkdownContent
+                content={selectedProject.detailedDescription}
+                fallback={selectedProject.shortDescription || 'No detailed description provided.'}
+              />
             </div>
 
             {/* Action Buttons */}
